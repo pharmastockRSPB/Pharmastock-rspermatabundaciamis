@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmaStock - RS Permata Bunda Ciamis</title>
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:#f0f7f7;color:#1a2e2e}
+header{background:#0f766e;color:white;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;opacity:.9;font-size:13px}
+.wrap{max-width:900px;margin:auto;padding:14px}
+.card{background:white;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input,select{flex:1;min-width:140px;padding:11px;border:1px solid #d1d5db;border-radius:10px;font-size:14px}
+button{padding:11px 16px;border:0;border-radius:10px;font-weight:700;cursor:pointer}
+.btn{background:#0f766e;color:white}
+.btn2{background:#eef2f2}
+.stat{flex:1;min-width:120px;text-align:center;background:#f8fafc;border-radius:12px;padding:12px}
+.stat b{font-size:22px;display:block}
+.stat span{font-size:12px;color:#64748b}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 6px;border-bottom:1px solid #eee;text-align:left}
+.badge{padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.ok{background:#dcfce7;color:#166534}.warn{background:#fef9c3;color:#854d0e}.danger{background:#fee2e2;color:#991b1b}
+.del{background:#fee2e2;color:#991b1b;padding:6px 10px}
+@media(max-width:600px){table{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<h1>💊 PharmaStock</h1>
+<p>RS Permata Bunda Ciamis - Manajemen Stok Obat & Farmasi</p>
+</header>
+<div class="wrap">
+<div class="card row">
+<div class="stat"><b id="totalObat">0</b><span>Total Jenis Obat</span></div>
+<div class="stat"><b id="totalStok">0</b><span>Total Stok</span></div>
+<div class="stat"><b id="hampirHabis">0</b><span>Stok Menipis</span></div>
+<div class="stat"><b id="expired">0</b><span>Kadaluarsa / Dekat ED</span></div>
+</div>
+
+<div class="card">
+<h3 style="margin:0 0 10px">➕ Tambah / Update Obat</h3>
+<div class="row" style="margin-bottom:8px">
+<input id="nama" placeholder="Nama Obat * contoh: Amoxicillin 500mg">
+<input id="kategori" placeholder="Kategori contoh: Antibiotik">
+</div>
+<div class="row" style="margin-bottom:8px">
+<input id="stok" type="number" placeholder="Stok * contoh: 100">
+<input id="satuan" placeholder="Satuan contoh: Tablet / Botol / Ampul" value="Tablet">
+</div>
+<div class="row" style="margin-bottom:8px">
+<input id="harga" type="number" placeholder="Harga per satuan">
+<input id="ed" type="date">
+</div>
+<div class="row" style="margin-bottom:8px">
+<input id="rak" placeholder="Lokasi Rak contoh: Rak A1">
+<input id="minStok" type="number" placeholder="Stok Minimum contoh: 10" value="10">
+</div>
+<button class="btn" onclick="simpan()">💾 Simpan Obat</button>
+<button class="btn2" onclick="exportCSV()">⬇ Export Excel (CSV)</button>
+</div>
+
+<div class="card">
+<div class="row">
+<input id="cari" placeholder="🔍 Cari nama obat / kategori..." oninput="tampil()">
+<select id="filter" onchange="tampil()"><option value="">Semua Status</option><option value="aman">Stok Aman</option><option value="menipis">Stok Menipis</option><option value="expired">Kadaluarsa / Dekat ED</option></select>
+</div>
+</div>
+
+<div class="card">
+<h3 style="margin:0 0 10px">📋 Daftar Stok Obat</h3>
+<div style="overflow:auto">
+<table><thead><tr><th>Obat</th><th>Stok</th><th>Harga</th><th>ED</th><th>Rak</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="list"></tbody></table>
+</div>
+<p id="kosong" style="text-align:center;color:#94a3b8">Belum ada data. Tambahkan obat di atas.</p>
+</div>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem('pharmastock_v1')||'[]');
+function save(){localStorage.setItem('pharmastock_v1',JSON.stringify(data));}
+function simpan(){
+let nama=document.getElementById('nama').value.trim();
+let stok=parseInt(document.getElementById('stok').value||'0');
+if(!nama||!stok){alert('Isi Nama Obat dan Stok dulu!');return;}
+let item={id:Date.now(),nama:nama,kategori:document.getElementById('kategori').value||'-',stok:stok,satuan:document.getElementById('satuan').value||'Tablet',harga:document.getElementById('harga').value||0,ed:document.getElementById('ed').value||'',rak:document.getElementById('rak').value||'-',min:parseInt(document.getElementById('minStok').value||'10')};
+data.unshift(item);save();tampil();
+['nama','kategori','stok','harga','ed','rak'].forEach(id=>document.getElementById(id).value='');
+alert('Berhasil disimpan!');
+}
+function hapus(id){if(confirm('Hapus obat ini?')){data=data.filter(x=>x.id!==id);save();tampil();}}
+function statusObat(o){
+let today=new Date();let ed=o.ed?new Date(o.ed):null;
+if(ed && ed < today) return '<span class="badge danger">KADALUARSA</span>';
+if(ed && (ed - today)/(1000*60*60*24) < 90) return '<span class="badge warn">DEKAT ED</span>';
+if(o.stok <= o.min) return '<span class="badge warn">MENIPIS</span>';
+return '<span class="badge ok">AMAN</span>';
+}
+function tampil(){
+let q=document.getElementById('cari').value.toLowerCase();
+let f=document.getElementById('filter').value;
+let list=document.getElementById('list');list.innerHTML='';
+let filtered=data.filter(o=>{
+let match=(o.nama+' '+o.kategori).toLowerCase().includes(q);
+if(!match) return false;
+if(f==='menipis') return o.stok<=o.min;
+if(f==='expired') return o.ed && (new Date(o.ed)-new Date())/(1000*60*60*24)<90;
+if(f==='aman') return o.stok>o.min;
+return true;
+});
+document.getElementById('kosong').style.display=filtered.length?'none':'block';
+filtered.forEach(o=>{
+let tr=document.createElement('tr');
+tr.innerHTML=`<td><b>${o.nama}</b><br><small style="color:#64748b">${o.kategori}</small></td><td><b>${o.stok}</b> ${o.satuan}</td><td>Rp ${Number(o.harga).toLocaleString('id-ID')}</td><td>${o.ed||'-'}</td><td>${o.rak}</td><td>${statusObat(o)}</td><td><button class="del" onclick="hapus(${o.id})">Hapus</button></td>`;
+list.appendChild(tr);
+});
+document.getElementById('totalObat').innerText=data.length;
+document.getElementById('totalStok').innerText=data.reduce((a,b)=>a+b.stok,0);
+document.getElementById('hampirHabis').innerText=data.filter(o=>o.stok<=o.min).length;
+document.getElementById('expired').innerText=data.filter(o=>o.ed && (new Date(o.ed)-new Date())/(1000*60*60*24)<90).length;
+}
+function exportCSV(){
+let csv='Nama,Kategori,Stok,Satuan,Harga,ED,Rak\n'+data.map(o=>`${o.nama},${o.kategori},${o.stok},${o.satuan},${o.harga},${o.ed},${o.rak}`).join('\n');
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='pharmastock.csv';a.click();
+}
+tampil();
+</script>
+</body>
+</html>
