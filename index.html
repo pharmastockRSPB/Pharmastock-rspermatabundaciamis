@@ -48,8 +48,8 @@ th,td{padding:10px 6px;border-bottom:1px solid #eee;text-align:left;vertical-ali
 .badge{padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
 .ok{background:#dcfce7;color:#166534}.warn{background:#fef9c3;color:#854d0e}.danger{background:#fee2e2;color:#991b1b}
 .del{background:#fee2e2;color:#991b1b;padding:6px 10px}
-.tabs{display:flex;gap:6px;margin-bottom:12px;overflow:auto}
-.tabs button{flex:1;min-width:90px;padding:11px 8px;font-size:12px;background:white;color:#64748b;border:1px solid #e5e7eb;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}
+.tabs button{padding:11px 4px;font-size:12px;background:white;color:#64748b;border:1px solid #e5e7eb;white-space:normal;line-height:1.2}
 .tabs button.active{background:#be123c;color:white;border-color:#be123c}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99}
 .modalBox{background:white;width:100%;max-width:400px;border-radius:14px;padding:18px}
@@ -57,6 +57,18 @@ th,td{padding:10px 6px;border-bottom:1px solid #eee;text-align:left;vertical-ali
 .logItem{font-size:12px;padding:8px 0;border-bottom:1px solid #f1f5f9}
 .logItem b{color:#be123c}
 .in{color:#16a34a;font-weight:800}.out{color:#dc2626;font-weight:800}
+/* BARU - TOMBOL MASUK KELUAR */
+.bigBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.bigBtn{padding:18px 10px;font-size:15px;border-radius:14px;color:white;line-height:1.3}
+.bigBtn small{display:block;font-size:11px;opacity:.9;margin-top:3px;font-weight:400}
+.bigBtn.active{outline:3px solid #fde68a;transform:scale(1.02)}
+.obatItem{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #e5e7eb;border-radius:12px;margin-bottom:8px;cursor:pointer;background:#f8fafc}
+.obatItem:active{background:#fee2e2}
+.obatItem b{font-size:14px;display:block}
+.obatItem span{font-size:12px;color:#64748b}
+.obatItem .stokBadge{margin-left:auto;background:#dcfce7;color:#166534;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+.selectedBox{background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.selectedBox b{font-size:15px}
 </style>
 </head>
 <body>
@@ -87,11 +99,12 @@ th,td{padding:10px 6px;border-bottom:1px solid #eee;text-align:left;vertical-ali
 <div class="stat s4"><b id="expired">0</b><span>⏰ Kadaluarsa / Dekat ED</span></div>
 </div>
 <div class="tabs">
-<button id="tab1" class="active" onclick="pindahTab('stok')">📋 Stok Obat</button>
-<button id="tab2" onclick="pindahTab('transaksi')">🔄 Masuk / Keluar</button>
-<button id="tab3" onclick="pindahTab('laporan')">📊 Laporan</button>
-<button id="tab4" onclick="pindahTab('opname')">📝 Opname</button>
-<button id="tab5" onclick="pindahTab('riwayat')">📜 Riwayat</button>
+<button id="tab1" class="active" onclick="pindahTab('stok')">📋<br>Stok Obat</button>
+<button id="tab2" onclick="pindahTab('transaksi')">🔄<br>Masuk / Keluar</button>
+<button id="tab3" onclick="pindahTab('laporan')">📊<br>Laporan</button>
+<button id="tab4" onclick="pindahTab('opname')">📝<br>Opname</button>
+<button id="tab5" onclick="pindahTab('riwayat')">📜<br>Riwayat</button>
+<button onclick="pindahTab('stok')">➕<br>Tambah Obat</button>
 </div>
 <!-- TAB STOK -->
 <div id="page-stok">
@@ -106,14 +119,25 @@ th,td{padding:10px 6px;border-bottom:1px solid #eee;text-align:left;vertical-ali
 <div class="card"><div class="row"><input id="cari" placeholder="🔍 Cari nama obat / kategori..." oninput="tampil()"><select id="filter" onchange="tampil()"><option value="">Semua Status</option><option value="aman">Stok Aman</option><option value="menipis">Stok Menipis</option><option value="expired">Kadaluarsa / Dekat ED</option></select></div></div>
 <div class="card"><h3 style="margin:0 0 10px">📋 Daftar Stok Obat</h3><div style="overflow:auto"><table><thead><tr><th>Obat</th><th>Stok</th><th>Harga</th><th>ED</th><th>Rak</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="list"></tbody></table></div><p id="kosong" style="text-align:center;color:#94a3b8">Belum ada data.</p></div>
 </div>
-<!-- TAB TRANSAKSI -->
+<!-- TAB TRANSAKSI BARU - SIMPLE -->
 <div id="page-transaksi" class="hidden">
 <div class="card">
-<h3 style="margin:0 0 12px">🔄 Barang Masuk / Keluar</h3>
-<p style="font-size:12px;color:#64748b;margin:0 0 12px">Kalau pilih <b>MASUK</b>, stok otomatis nambah. Kalau pilih <b>KELUAR</b>, stok otomatis kurang.</p>
-<div class="row" style="margin-bottom:8px"><select id="trObat"></select><select id="trJenis"><option value="MASUK">📥 BARANG MASUK (+)</option><option value="KELUAR">📤 BARANG KELUAR (-)</option></select></div>
-<div class="row" style="margin-bottom:8px"><input id="trJumlah" type="number" placeholder="Jumlah * contoh: 50"><input id="trKet" placeholder="Keterangan contoh: Dari distributor / Untuk pasien rawat inap"></div>
-<button class="btnGreen" onclick="simpanTransaksi()">✅ Simpan Transaksi</button>
+<h3 style="margin:0 0 12px">🔄 Mau ngapain hari ini?</h3>
+<div class="bigBtns">
+<button id="btnMasuk" class="bigBtn btnGreen" onclick="pilihJenis('MASUK')">📥 BARANG MASUK<small>Stok akan bertambah</small></button>
+<button id="btnKeluar" class="bigBtn btn" onclick="pilihJenis('KELUAR')">📤 BARANG KELUAR<small>Stok akan berkurang</small></button>
+</div>
+<div id="areaPilihObat" class="hidden">
+<p style="font-size:13px;margin:0 0 8px"><b>Langkah 1:</b> Cari & klik obat-nya 👇</p>
+<input id="cariObatTrans" placeholder="🔍 Ketik nama obat di sini... contoh: Paracetamol" oninput="tampilPilihObat()" style="width:100%;margin-bottom:10px">
+<div id="listPilihObat" style="max-height:320px;overflow:auto"></div>
+</div>
+<div id="areaInputTrans" class="hidden">
+<div class="selectedBox">💊 <div style="flex:1"><b id="pilihNama">-</b><br><span id="pilihStok" style="font-size:12px;color:#92400e"></span></div><button onclick="batalPilih()" style="background:white;padding:6px 10px;font-size:12px">Ganti Obat ✏️</button></div>
+<p style="font-size:13px;margin:0 0 8px"><b>Langkah 2:</b> Isi jumlah-nya 👇</p>
+<div class="row" style="margin-bottom:8px"><input id="trJumlah" type="number" placeholder="Jumlah * contoh: 50"><input id="trKet" placeholder="Keterangan contoh: Dari distributor / Untuk pasien"></div>
+<button id="btnSimpanTrans" class="btnGreen" style="width:100%;padding:14px;font-size:15px" onclick="simpanTransaksi()">✅ Simpan Transaksi</button>
+</div>
 </div>
 <div class="card"><h3 style="margin:0 0 10px">🕐 Transaksi Terakhir (20)</h3><div id="transList"></div></div>
 </div>
@@ -132,7 +156,7 @@ th,td{padding:10px 6px;border-bottom:1px solid #eee;text-align:left;vertical-ali
 <div id="page-opname" class="hidden">
 <div class="card">
 <h3 style="margin:0 0 6px">📝 Stock Opname</h3>
-<p style="font-size:12px;color:#64748b;margin:0 0 12px">Hitung obat beneran di rak, isi di kolom <b>Stok Fisik</b>. Kalau beda sama sistem, klik <b>Samakan Stok</b> biar stok di sistem ikut stok fisik.</p>
+<p style="font-size:12px;color:#64748b;margin:0 0 12px">Hitung obat beneran di rak, isi di kolom <b>Stok Fisik</b>. Kalau beda sama sistem, klik <b>Samakan Stok</b>.</p>
 <div style="overflow:auto"><table><thead><tr><th>Obat</th><th>Stok Sistem</th><th>Stok Fisik</th><th>Selisih</th><th>Aksi</th></tr></thead><tbody id="opnameList"></tbody></table></div>
 </div>
 </div>
@@ -162,6 +186,7 @@ let defaultUsers={admin:'admin123',apoteker:'apoteker123',kasir:'kasir123'};
 let users=JSON.parse(localStorage.getItem('pharma_users')||'null')||defaultUsers;
 function saveUsers(){localStorage.setItem('pharma_users',JSON.stringify(users));}
 let currentUser=localStorage.getItem('pharma_user')||'';
+let jenisTrans='MASUK';let pilihObatId=null;
 function login(){let u=document.getElementById('user').value.trim().toLowerCase();let p=document.getElementById('pass').value;if(users[u]&&users[u]===p){currentUser=u;localStorage.setItem('pharma_user',u);logAktifitas(u,'LOGIN','Login ke aplikasi');showApp();}else{document.getElementById('err').style.display='block';}}
 function showApp(){document.getElementById('loginPage').classList.add('hidden');document.getElementById('appPage').classList.remove('hidden');document.getElementById('greetTxt').innerText='Halo, '+currentUser+'! 👋';if(currentUser==='kasir'){document.getElementById('formCard').style.display='none';}tampil();tampilLog();tampilTransaksi();tampilLaporan();tampilOpname();}
 function logout(){logAktifitas(currentUser,'LOGOUT','Keluar dari aplikasi');localStorage.removeItem('pharma_user');location.reload();}
@@ -177,12 +202,16 @@ let data=JSON.parse(localStorage.getItem('pharmastock_v1')||'[]');
 let trans=JSON.parse(localStorage.getItem('pharma_trans')||'[]');
 function save(){localStorage.setItem('pharmastock_v1',JSON.stringify(data));}
 function saveTrans(){localStorage.setItem('pharma_trans',JSON.stringify(trans));}
-function pindahTab(n){['stok','transaksi','laporan','opname','riwayat'].forEach(t=>{document.getElementById('page-'+t).classList.toggle('hidden',t!==n);document.getElementById('tab'+(['stok','transaksi','laporan','opname','riwayat'].indexOf(t)+1)).classList.toggle('active',t===n);});if(n==='laporan')tampilLaporan();if(n==='opname')tampilOpname();if(n==='transaksi')tampilTransaksi();}
+function pindahTab(n){['stok','transaksi','laporan','opname','riwayat'].forEach(t=>{document.getElementById('page-'+t).classList.toggle('hidden',t!==n);});document.querySelectorAll('.tabs button').forEach((b,i)=>{b.classList.toggle('active',(['stok','transaksi','laporan','opname','riwayat'][i]===n))});if(n==='laporan')tampilLaporan();if(n==='opname')tampilOpname();if(n==='transaksi')tampilTransaksi();}
 function simpan(){let nama=document.getElementById('nama').value.trim();let stok=parseInt(document.getElementById('stok').value||'0');if(!nama||!stok){alert('Isi Nama Obat dan Stok dulu!');return;}let item={id:Date.now(),nama:nama,kategori:document.getElementById('kategori').value||'-',stok:stok,satuan:document.getElementById('satuan').value||'Tablet',harga:document.getElementById('harga').value||0,ed:document.getElementById('ed').value||'',rak:document.getElementById('rak').value||'-',min:parseInt(document.getElementById('minStok').value||'10')};data.unshift(item);save();tampil();logAktifitas(currentUser,'TAMBAH OBAT','Menambah '+nama+' sebanyak '+stok+' '+item.satuan);tampilLog();['nama','kategori','stok','harga','ed','rak'].forEach(id=>document.getElementById(id).value='');alert('Berhasil disimpan!');}
 function hapus(id){let o=data.find(x=>x.id===id);if(confirm('Hapus obat ini?')){data=data.filter(x=>x.id!==id);save();tampil();logAktifitas(currentUser,'HAPUS OBAT','Menghapus '+(o?o.nama:'obat'));tampilLog();}}
 function statusObat(o){let today=new Date();let ed=o.ed?new Date(o.ed):null;if(ed&&ed<today)return'<span class="badge danger">KADALUARSA</span>';if(ed&&(ed-today)/(1000*60*60*24)<90)return'<span class="badge warn">DEKAT ED</span>';if(o.stok<=o.min)return'<span class="badge warn">MENIPIS</span>';return'<span class="badge ok">AMAN</span>';}
-function tampil(){let q=document.getElementById('cari').value.toLowerCase();let f=document.getElementById('filter').value;let list=document.getElementById('list');list.innerHTML='';let filtered=data.filter(o=>{let match=(o.nama+' '+o.kategori).toLowerCase().includes(q);if(!match)return false;if(f==='menipis')return o.stok<=o.min;if(f==='expired')return o.ed&&(new Date(o.ed)-new Date())/(1000*60*60*24)<90;if(f==='aman')return o.stok>o.min;return true;});document.getElementById('kosong').style.display=filtered.length?'none':'block';filtered.forEach(o=>{let tr=document.createElement('tr');let aksi=currentUser==='kasir'?'-':`<button class="del" onclick="hapus(${o.id})">Hapus</button>`;tr.innerHTML=`<td><b>${o.nama}</b><br><small style="color:#64748b">${o.kategori}</small></td><td><b>${o.stok}</b> ${o.satuan}</td><td>Rp ${Number(o.harga).toLocaleString('id-ID')}</td><td>${o.ed||'-'}</td><td>${o.rak}</td><td>${statusObat(o)}</td><td>${aksi}</td>`;list.appendChild(tr);});document.getElementById('totalObat').innerText=data.length;document.getElementById('totalStok').innerText=data.reduce((a,b)=>a+b.stok,0);document.getElementById('hampirHabis').innerText=data.filter(o=>o.stok<=o.min).length;document.getElementById('expired').innerText=data.filter(o=>o.ed&&(new Date(o.ed)-new Date())/(1000*60*60*24)<90).length;let sel=document.getElementById('trObat');sel.innerHTML=data.map(o=>`<option value="${o.id}">${o.nama} - Stok: ${o.stok} ${o.satuan}</option>`).join('')||'<option value="">Belum ada obat</option>';}
-function simpanTransaksi(){if(currentUser==='kasir'){alert('Kasir hanya bisa lihat!');return;}let id=parseInt(document.getElementById('trObat').value);let o=data.find(x=>x.id===id);if(!o){alert('Belum ada obat! Tambah obat dulu di tab Stok.');return;}let jenis=document.getElementById('trJenis').value;let jml=parseInt(document.getElementById('trJumlah').value||'0');let ket=document.getElementById('trKet').value||'-';if(!jml){alert('Isi jumlah dulu!');return;}if(jenis==='KELUAR'&&jml>o.stok){alert('Stok nggak cukup! Stok sekarang: '+o.stok);return;}if(jenis==='MASUK')o.stok+=jml;else o.stok-=jml;let now=new Date();let tgl=now.toISOString().slice(0,10);let waktu=now.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})+' '+now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});trans.unshift({id:Date.now(),tgl:tgl,waktu:waktu,nama:o.nama,jenis:jenis,jumlah:jml,ket:ket,oleh:currentUser});save();saveTrans();tampil();tampilTransaksi();tampilLaporan();tampilOpname();logAktifitas(currentUser,jenis==='MASUK'?'BARANG MASUK':'BARANG KELUAR',jenis+' '+o.nama+' '+jml+' - '+ket);tampilLog();document.getElementById('trJumlah').value='';document.getElementById('trKet').value='';alert('Berhasil! Stok '+o.nama+' sekarang: '+o.stok);}
+function tampil(){let q=document.getElementById('cari').value.toLowerCase();let f=document.getElementById('filter').value;let list=document.getElementById('list');list.innerHTML='';let filtered=data.filter(o=>{let match=(o.nama+' '+o.kategori).toLowerCase().includes(q);if(!match)return false;if(f==='menipis')return o.stok<=o.min;if(f==='expired')return o.ed&&(new Date(o.ed)-new Date())/(1000*60*60*24)<90;if(f==='aman')return o.stok>o.min;return true;});document.getElementById('kosong').style.display=filtered.length?'none':'block';filtered.forEach(o=>{let tr=document.createElement('tr');let aksi=currentUser==='kasir'?'-':`<button class="del" onclick="hapus(${o.id})">Hapus</button>`;tr.innerHTML=`<td><b>${o.nama}</b><br><small style="color:#64748b">${o.kategori}</small></td><td><b>${o.stok}</b> ${o.satuan}</td><td>Rp ${Number(o.harga).toLocaleString('id-ID')}</td><td>${o.ed||'-'}</td><td>${o.rak}</td><td>${statusObat(o)}</td><td>${aksi}</td>`;list.appendChild(tr);});document.getElementById('totalObat').innerText=data.length;document.getElementById('totalStok').innerText=data.reduce((a,b)=>a+b.stok,0);document.getElementById('hampirHabis').innerText=data.filter(o=>o.stok<=o.min).length;document.getElementById('expired').innerText=data.filter(o=>o.ed&&(new Date(o.ed)-new Date())/(1000*60*60*24)<90).length;}
+function pilihJenis(j){jenisTrans=j;pilihObatId=null;document.getElementById('btnMasuk').classList.toggle('active',j==='MASUK');document.getElementById('btnKeluar').classList.toggle('active',j==='KELUAR');document.getElementById('areaPilihObat').classList.remove('hidden');document.getElementById('areaInputTrans').classList.add('hidden');document.getElementById('cariObatTrans').value='';tampilPilihObat();document.getElementById('areaPilihObat').scrollIntoView({behavior:'smooth'});}
+function tampilPilihObat(){let q=(document.getElementById('cariObatTrans').value||'').toLowerCase();let box=document.getElementById('listPilihObat');let filtered=data.filter(o=>(o.nama+' '+o.kategori).toLowerCase().includes(q));if(!filtered.length){box.innerHTML='<p style="text-align:center;color:#94a3b8;padding:16px">Obat nggak ketemu. Coba ketik nama lain / tambah obat dulu di tab Stok.</p>';return;}box.innerHTML=filtered.map(o=>`<div class="obatItem" onclick="pilihObat(${o.id})"><div>💊</div><div style="flex:1"><b>${o.nama}</b><span>${o.kategori} • Rak: ${o.rak} • ${o.satuan}</span></div><div class="stokBadge">Stok: ${o.stok}</div></div>`).join('');}
+function pilihObat(id){let o=data.find(x=>x.id===id);pilihObatId=id;document.getElementById('pilihNama').innerText=o.nama+' ('+o.kategori+')';document.getElementById('pilihStok').innerText='Stok sekarang: '+o.stok+' '+o.satuan+' • Rak: '+o.rak;document.getElementById('areaPilihObat').classList.add('hidden');document.getElementById('areaInputTrans').classList.remove('hidden');let btn=document.getElementById('btnSimpanTrans');btn.innerText=jenisTrans==='MASUK'?'✅ Simpan - Barang Masuk (+'+')':'✅ Simpan - Barang Keluar (-'+')';btn.className=jenisTrans==='MASUK'?'btnGreen':'btn';btn.style.cssText='width:100%;padding:14px;font-size:15px';document.getElementById('trJumlah').focus();}
+function batalPilih(){pilihObatId=null;document.getElementById('areaInputTrans').classList.add('hidden');document.getElementById('areaPilihObat').classList.remove('hidden');tampilPilihObat();}
+function simpanTransaksi(){if(currentUser==='kasir'){alert('Kasir hanya bisa lihat!');return;}let o=data.find(x=>x.id===pilihObatId);if(!o){alert('Pilih obat dulu!');return;}let jml=parseInt(document.getElementById('trJumlah').value||'0');let ket=document.getElementById('trKet').value||'-';if(!jml){alert('Isi jumlah dulu!');return;}if(jenisTrans==='KELUAR'&&jml>o.stok){alert('Stok nggak cukup! Stok sekarang: '+o.stok);return;}if(jenisTrans==='MASUK')o.stok+=jml;else o.stok-=jml;let now=new Date();let tgl=now.toISOString().slice(0,10);let waktu=now.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})+' '+now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});trans.unshift({id:Date.now(),tgl:tgl,waktu:waktu,nama:o.nama,jenis:jenisTrans,jumlah:jml,ket:ket,oleh:currentUser});save();saveTrans();tampil();tampilTransaksi();tampilLaporan();tampilOpname();logAktifitas(currentUser,jenisTrans==='MASUK'?'BARANG MASUK':'BARANG KELUAR',jenisTrans+' '+o.nama+' '+jml+' - '+ket);tampilLog();document.getElementById('trJumlah').value='';document.getElementById('trKet').value='';pilihObatId=null;document.getElementById('areaInputTrans').classList.add('hidden');document.getElementById('areaPilihObat').classList.add('hidden');document.getElementById('btnMasuk').classList.remove('active');document.getElementById('btnKeluar').classList.remove('active');alert('Berhasil! Stok '+o.nama+' sekarang: '+o.stok);}
 function tampilTransaksi(){let box=document.getElementById('transList');box.innerHTML=trans.slice(0,20).map(t=>`<div class="logItem"><b class="${t.jenis==='MASUK'?'in':'out'}">${t.jenis==='MASUK'?'📥 MASUK':'📤 KELUAR'}</b> • ${t.waktu} • oleh <b>${t.oleh}</b><br>${t.nama} - <b>${t.jumlah}</b> - ${t.ket}</div>`).join('')||'<p style="text-align:center;color:#94a3b8">Belum ada transaksi.</p>';}
 function getLaporanFiltered(){let dari=document.getElementById('lapDari').value;let sampai=document.getElementById('lapSampai').value;return trans.filter(t=>{if(dari&&t.tgl<dari)return false;if(sampai&&t.tgl>sampai)return false;return true;});}
 function tampilLaporan(){let f=getLaporanFiltered();let masuk=f.filter(t=>t.jenis==='MASUK').reduce((a,b)=>a+b.jumlah,0);let keluar=f.filter(t=>t.jenis==='KELUAR').reduce((a,b)=>a+b.jumlah,0);let totalNilai=data.reduce((a,b)=>a+(b.stok*Number(b.harga||0)),0);document.getElementById('lapRingkas').innerHTML=`📅 Periode: <b>${document.getElementById('lapDari').value||'Semua'} s/d ${document.getElementById('lapSampai').value||'Semua'}</b><br>📥 Total Barang Masuk: <b style="color:#16a34a">${masuk}</b><br>📤 Total Barang Keluar: <b style="color:#dc2626">${keluar}</b><br>💊 Total Jenis Obat: <b>${data.length}</b> | 📦 Total Stok: <b>${data.reduce((a,b)=>a+b.stok,0)}</b><br>💰 Total Nilai Stok: <b>Rp ${totalNilai.toLocaleString('id-ID')}</b>`;document.getElementById('lapList').innerHTML=f.map(t=>`<tr><td>${t.waktu}</td><td>${t.nama}</td><td class="${t.jenis==='MASUK'?'in':'out'}">${t.jenis}</td><td>${t.jumlah}</td><td>${t.ket}</td><td>${t.oleh}</td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center">Belum ada transaksi di periode ini.</td></tr>';document.getElementById('lapStok').innerHTML=data.map(o=>`<tr><td><b>${o.nama}</b></td><td>${o.stok} ${o.satuan}</td><td>Rp ${Number(o.harga).toLocaleString('id-ID')}</td><td>Rp ${(o.stok*Number(o.harga||0)).toLocaleString('id-ID')}</td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center">Belum ada obat.</td></tr>';}
