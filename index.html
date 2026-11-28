@@ -8,7 +8,6 @@
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{margin:0;background:#fdf2f2;color:#1a2e2e}
 .hidden{display:none!important}
-/* LOGIN - UDAH OKE, NGGAK DIUBAH */
 .login-bg{min-height:100vh;background:#7a0a1a;display:flex;align-items:center;justify-content:center;padding:16px}
 .login-card{width:100%;max-width:420px;background:linear-gradient(180deg,#a1122a,#8a0f24);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3);color:white;text-align:center}
 .logoWrap{width:230px;height:130px;background:white;border-radius:14px;margin:22px auto 0;display:flex;align-items:center;justify-content:center;border:3px solid #fde68a;overflow:hidden;padding:8px}
@@ -21,7 +20,6 @@ body{margin:0;background:#fdf2f2;color:#1a2e2e}
 .login-form input{width:100%;padding:13px;border:1px solid #e5e7eb;border-radius:10px;margin:6px 0 14px;font-size:15px;background:white}
 .btn-login{width:100%;background:#be123c;color:white;border:0;padding:14px;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer}
 .err{color:#dc2626;font-size:12px;text-align:center;margin-top:8px;display:none}
-/* DASHBOARD BARU */
 header{background:linear-gradient(135deg,#a1122a,#7a0a1a);color:white;padding:14px 14px 18px;border-radius:0 0 22px 22px;box-shadow:0 4px 16px rgba(122,10,26,.3)}
 .headTop{display:flex;align-items:center;gap:10px}
 .headLogo{width:48px;height:48px;background:white;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;border:2px solid #fde68a;padding:3px}
@@ -40,7 +38,7 @@ header{background:linear-gradient(135deg,#a1122a,#7a0a1a);color:white;padding:14
 .row{display:flex;gap:8px;flex-wrap:wrap}
 input,select{flex:1;min-width:140px;padding:11px;border:1px solid #e5e7eb;border-radius:10px;font-size:14px;background:#f8fafc}
 button{padding:11px 16px;border:0;border-radius:10px;font-weight:700;cursor:pointer}
-.btn{background:#be123c;color:white}.btn2{background:#fef3c7;color:#92400e}.btnRed{background:white;color:#be123c}.btnOrange{background:#f59e0b;color:white}
+.btn{background:#be123c;color:white}.btn2{background:#fef3c7;color:#92400e}.btnRed{background:white;color:#be123c}.btnOrange{background:#f59e0b;color:white}.btnGreen{background:#16a34a;color:white}.btnBlue{background:#2563eb;color:white}
 .statGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .stat{border-radius:16px;padding:14px;text-align:center;color:white}
 .stat b{font-size:26px;display:block;line-height:1.1}.stat span{font-size:11px;opacity:.95}
@@ -50,11 +48,15 @@ th,td{padding:10px 6px;border-bottom:1px solid #eee;text-align:left;vertical-ali
 .badge{padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
 .ok{background:#dcfce7;color:#166534}.warn{background:#fef9c3;color:#854d0e}.danger{background:#fee2e2;color:#991b1b}
 .del{background:#fee2e2;color:#991b1b;padding:6px 10px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;overflow:auto}
+.tabs button{flex:1;min-width:90px;padding:11px 8px;font-size:12px;background:white;color:#64748b;border:1px solid #e5e7eb;white-space:nowrap}
+.tabs button.active{background:#be123c;color:white;border-color:#be123c}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99}
 .modalBox{background:white;width:100%;max-width:400px;border-radius:14px;padding:18px}
 .modalBox input,.modalBox select{width:100%;margin:6px 0 12px}
 .logItem{font-size:12px;padding:8px 0;border-bottom:1px solid #f1f5f9}
 .logItem b{color:#be123c}
+.in{color:#16a34a;font-weight:800}.out{color:#dc2626;font-weight:800}
 </style>
 </head>
 <body>
@@ -75,13 +77,7 @@ th,td{padding:10px 6px;border-bottom:1px solid #eee;text-align:left;vertical-ali
 </div>
 </div>
 <div id="appPage" class="hidden">
-<header>
-<div class="headTop">
-<div class="headLogo"><img src="IMG_7632.png" alt="Logo"></div>
-<div class="headTitle"><h1>💊 PharmaStock</h1><p>RS Permata Bunda Ciamis</p></div>
-<div class="headBtns"><button class="btnOrange" onclick="bukaGantiPass()">🔑 Ganti Password</button><button class="btnRed" onclick="logout()">Keluar</button></div>
-</div>
-</header>
+<header><div class="headTop"><div class="headLogo"><img src="IMG_7632.png" alt="Logo"></div><div class="headTitle"><h1>💊 PharmaStock</h1><p>RS Permata Bunda Ciamis</p></div><div class="headBtns"><button class="btnOrange" onclick="bukaGantiPass()">🔑 Ganti Password</button><button class="btnRed" onclick="logout()">Keluar</button></div></div></header>
 <div class="greet"><div class="greetIcon">👋</div><div><b id="greetTxt">Halo, admin!</b><span>Selamat bertugas, semoga harimu menyenangkan. ❤️</span></div></div>
 <div class="wrap">
 <div class="statGrid">
@@ -90,21 +86,63 @@ th,td{padding:10px 6px;border-bottom:1px solid #eee;text-align:left;vertical-ali
 <div class="stat s3"><b id="hampirHabis">0</b><span>⚠️ Stok Menipis</span></div>
 <div class="stat s4"><b id="expired">0</b><span>⏰ Kadaluarsa / Dekat ED</span></div>
 </div>
+<div class="tabs">
+<button id="tab1" class="active" onclick="pindahTab('stok')">📋 Stok Obat</button>
+<button id="tab2" onclick="pindahTab('transaksi')">🔄 Masuk / Keluar</button>
+<button id="tab3" onclick="pindahTab('laporan')">📊 Laporan</button>
+<button id="tab4" onclick="pindahTab('opname')">📝 Opname</button>
+<button id="tab5" onclick="pindahTab('riwayat')">📜 Riwayat</button>
+</div>
+<!-- TAB STOK -->
+<div id="page-stok">
 <div class="card" id="formCard">
-<h3 style="margin:0 0 12px">➕ Tambah / Update Obat</h3>
+<h3 style="margin:0 0 12px">➕ Tambah Obat Baru</h3>
 <div class="row" style="margin-bottom:8px"><input id="nama" placeholder="Nama Obat * contoh: Amoxicillin 500mg"><input id="kategori" placeholder="Kategori contoh: Antibiotik"></div>
-<div class="row" style="margin-bottom:8px"><input id="stok" type="number" placeholder="Stok * contoh: 100"><input id="satuan" placeholder="Satuan" value="Tablet"></div>
+<div class="row" style="margin-bottom:8px"><input id="stok" type="number" placeholder="Stok Awal * contoh: 100"><input id="satuan" placeholder="Satuan" value="Tablet"></div>
 <div class="row" style="margin-bottom:8px"><input id="harga" type="number" placeholder="Harga per satuan"><input id="ed" type="date"></div>
 <div class="row" style="margin-bottom:8px"><input id="rak" placeholder="Lokasi Rak contoh: Rak A1"><input id="minStok" type="number" placeholder="Stok Minimum" value="10"></div>
 <button class="btn" onclick="simpan()">💾 Simpan Obat</button>
-<button class="btn2" onclick="exportCSV()">⬇ Export Excel (CSV)</button>
 </div>
 <div class="card"><div class="row"><input id="cari" placeholder="🔍 Cari nama obat / kategori..." oninput="tampil()"><select id="filter" onchange="tampil()"><option value="">Semua Status</option><option value="aman">Stok Aman</option><option value="menipis">Stok Menipis</option><option value="expired">Kadaluarsa / Dekat ED</option></select></div></div>
 <div class="card"><h3 style="margin:0 0 10px">📋 Daftar Stok Obat</h3><div style="overflow:auto"><table><thead><tr><th>Obat</th><th>Stok</th><th>Harga</th><th>ED</th><th>Rak</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="list"></tbody></table></div><p id="kosong" style="text-align:center;color:#94a3b8">Belum ada data.</p></div>
+</div>
+<!-- TAB TRANSAKSI -->
+<div id="page-transaksi" class="hidden">
+<div class="card">
+<h3 style="margin:0 0 12px">🔄 Barang Masuk / Keluar</h3>
+<p style="font-size:12px;color:#64748b;margin:0 0 12px">Kalau pilih <b>MASUK</b>, stok otomatis nambah. Kalau pilih <b>KELUAR</b>, stok otomatis kurang.</p>
+<div class="row" style="margin-bottom:8px"><select id="trObat"></select><select id="trJenis"><option value="MASUK">📥 BARANG MASUK (+)</option><option value="KELUAR">📤 BARANG KELUAR (-)</option></select></div>
+<div class="row" style="margin-bottom:8px"><input id="trJumlah" type="number" placeholder="Jumlah * contoh: 50"><input id="trKet" placeholder="Keterangan contoh: Dari distributor / Untuk pasien rawat inap"></div>
+<button class="btnGreen" onclick="simpanTransaksi()">✅ Simpan Transaksi</button>
+</div>
+<div class="card"><h3 style="margin:0 0 10px">🕐 Transaksi Terakhir (20)</h3><div id="transList"></div></div>
+</div>
+<!-- TAB LAPORAN -->
+<div id="page-laporan" class="hidden">
+<div class="card">
+<h3 style="margin:0 0 12px">📊 Laporan Stok & Transaksi</h3>
+<div class="row" style="margin-bottom:8px"><input id="lapDari" type="date"><input id="lapSampai" type="date"></div>
+<div class="row" style="margin-bottom:12px"><button class="btnBlue" onclick="tampilLaporan()">🔍 Tampilkan Laporan</button><button class="btn2" onclick="exportLaporan()">⬇ Download Laporan Excel</button><button class="btnGreen" onclick="kirimWA()">💬 Kirim Laporan ke WhatsApp</button></div>
+<div id="lapRingkas" style="background:#fef2f2;border-radius:12px;padding:12px;font-size:13px;line-height:1.7"></div>
+</div>
+<div class="card"><h3 style="margin:0 0 10px">📋 Detail Transaksi</h3><div style="overflow:auto"><table><thead><tr><th>Tanggal</th><th>Obat</th><th>Jenis</th><th>Jumlah</th><th>Keterangan</th><th>Oleh</th></tr></thead><tbody id="lapList"></tbody></table></div></div>
+<div class="card"><h3 style="margin:0 0 10px">📦 Stok Saat Ini</h3><div style="overflow:auto"><table><thead><tr><th>Obat</th><th>Stok</th><th>Harga</th><th>Total Nilai</th></tr></thead><tbody id="lapStok"></tbody></table></div></div>
+</div>
+<!-- TAB OPNAME -->
+<div id="page-opname" class="hidden">
+<div class="card">
+<h3 style="margin:0 0 6px">📝 Stock Opname</h3>
+<p style="font-size:12px;color:#64748b;margin:0 0 12px">Hitung obat beneran di rak, isi di kolom <b>Stok Fisik</b>. Kalau beda sama sistem, klik <b>Samakan Stok</b> biar stok di sistem ikut stok fisik.</p>
+<div style="overflow:auto"><table><thead><tr><th>Obat</th><th>Stok Sistem</th><th>Stok Fisik</th><th>Selisih</th><th>Aksi</th></tr></thead><tbody id="opnameList"></tbody></table></div>
+</div>
+</div>
+<!-- TAB RIWAYAT -->
+<div id="page-riwayat" class="hidden">
 <div class="card"><h3 style="margin:0 0 6px">📜 Riwayat Aktivitas - Siapa Ngapain</h3>
 <div class="row" style="margin-bottom:8px"><select id="filterLog" onchange="tampilLog()"><option value="">Semua User</option><option value="admin">admin</option><option value="apoteker">apoteker</option><option value="kasir">kasir</option></select><button class="btn2" onclick="hapusLog()">Hapus Riwayat</button></div>
 <div id="logList"></div>
 <p id="logKosong" style="text-align:center;color:#94a3b8">Belum ada aktivitas.</p>
+</div>
 </div>
 </div>
 </div>
@@ -116,7 +154,7 @@ th,td{padding:10px 6px;border-bottom:1px solid #eee;text-align:left;vertical-ali
 <label>Password Baru</label>
 <input id="passBaru" type="text" placeholder="Minimal 4 karakter">
 <div class="row"><button class="btn" style="flex:1" onclick="doGantiPass()">Simpan Password Baru</button><button class="btn2" style="flex:1" onclick="tutupGantiPass()">Batal</button></div>
-<p style="font-size:11px;color:#94a3b8">Hanya admin yang bisa ganti password akun lain. Apoteker/kasir hanya bisa ganti password sendiri.</p>
+<p style="font-size:11px;color:#94a3b8">Hanya admin yang bisa ganti password akun lain.</p>
 </div>
 </div>
 <script>
@@ -124,112 +162,36 @@ let defaultUsers={admin:'admin123',apoteker:'apoteker123',kasir:'kasir123'};
 let users=JSON.parse(localStorage.getItem('pharma_users')||'null')||defaultUsers;
 function saveUsers(){localStorage.setItem('pharma_users',JSON.stringify(users));}
 let currentUser=localStorage.getItem('pharma_user')||'';
-function login(){
-let u=document.getElementById('user').value.trim().toLowerCase();
-let p=document.getElementById('pass').value;
-if(users[u] && users[u]===p){
-currentUser=u;localStorage.setItem('pharma_user',u);
-logAktifitas(u,'LOGIN','Login ke aplikasi');
-showApp();
-}else{document.getElementById('err').style.display='block';}
-}
-function showApp(){
-document.getElementById('loginPage').classList.add('hidden');
-document.getElementById('appPage').classList.remove('hidden');
-document.getElementById('greetTxt').innerText='Halo, '+currentUser+'! 👋';
-if(currentUser==='kasir'){document.getElementById('formCard').style.display='none';}
-tampil();tampilLog();
-}
+function login(){let u=document.getElementById('user').value.trim().toLowerCase();let p=document.getElementById('pass').value;if(users[u]&&users[u]===p){currentUser=u;localStorage.setItem('pharma_user',u);logAktifitas(u,'LOGIN','Login ke aplikasi');showApp();}else{document.getElementById('err').style.display='block';}}
+function showApp(){document.getElementById('loginPage').classList.add('hidden');document.getElementById('appPage').classList.remove('hidden');document.getElementById('greetTxt').innerText='Halo, '+currentUser+'! 👋';if(currentUser==='kasir'){document.getElementById('formCard').style.display='none';}tampil();tampilLog();tampilTransaksi();tampilLaporan();tampilOpname();}
 function logout(){logAktifitas(currentUser,'LOGOUT','Keluar dari aplikasi');localStorage.removeItem('pharma_user');location.reload();}
-if(currentUser && users[currentUser]){setTimeout(showApp,100);}
-function bukaGantiPass(){
-let sel=document.getElementById('gantiUser');
-if(currentUser!=='admin'){sel.value=currentUser;sel.disabled=true;}else{sel.disabled=false;}
-document.getElementById('modalPass').classList.remove('hidden');
-}
+if(currentUser&&users[currentUser]){setTimeout(showApp,100);}
+function bukaGantiPass(){let sel=document.getElementById('gantiUser');if(currentUser!=='admin'){sel.value=currentUser;sel.disabled=true;}else{sel.disabled=false;}document.getElementById('modalPass').classList.remove('hidden');}
 function tutupGantiPass(){document.getElementById('modalPass').classList.add('hidden');}
-function doGantiPass(){
-let target=document.getElementById('gantiUser').value;
-let baru=document.getElementById('passBaru').value.trim();
-if(baru.length<4){alert('Password minimal 4 karakter!');return;}
-if(currentUser!=='admin' && target!==currentUser){alert('Kamu hanya bisa ganti password sendiri!');return;}
-users[target]=baru;saveUsers();
-logAktifitas(currentUser,'GANTI PASSWORD','Ganti password akun '+target);
-alert('Password '+target+' berhasil diganti jadi: '+baru+'\nCatat ya!');
-document.getElementById('passBaru').value='';tutupGantiPass();
-}
+function doGantiPass(){let target=document.getElementById('gantiUser').value;let baru=document.getElementById('passBaru').value.trim();if(baru.length<4){alert('Password minimal 4 karakter!');return;}if(currentUser!=='admin'&&target!==currentUser){alert('Kamu hanya bisa ganti password sendiri!');return;}users[target]=baru;saveUsers();logAktifitas(currentUser,'GANTI PASSWORD','Ganti password akun '+target);alert('Password '+target+' berhasil diganti jadi: '+baru);document.getElementById('passBaru').value='';tutupGantiPass();}
 let logs=JSON.parse(localStorage.getItem('pharma_logs')||'[]');
-function logAktifitas(user,aksi,detail){
-let now=new Date();
-let waktu=now.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})+' '+now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
-logs.unshift({user:user,aksi:aksi,detail:detail,waktu:waktu});
-if(logs.length>200) logs=logs.slice(0,200);
-localStorage.setItem('pharma_logs',JSON.stringify(logs));
-}
-function tampilLog(){
-let f=document.getElementById('filterLog').value;
-let box=document.getElementById('logList');box.innerHTML='';
-let filtered=logs.filter(l=>!f||l.user===f);
-document.getElementById('logKosong').style.display=filtered.length?'none':'block';
-filtered.slice(0,50).forEach(l=>{
-let d=document.createElement('div');d.className='logItem';
-d.innerHTML=`<b>${l.user}</b> • ${l.waktu}<br>${l.aksi} - ${l.detail}`;
-box.appendChild(d);
-});
-}
-function hapusLog(){if(currentUser!=='admin'){alert('Hanya admin yang bisa hapus riwayat!');return;} if(confirm('Hapus semua riwayat?')){logs=[];localStorage.setItem('pharma_logs',JSON.stringify(logs));tampilLog();}}
+function logAktifitas(user,aksi,detail){let now=new Date();let waktu=now.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})+' '+now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});logs.unshift({user:user,aksi:aksi,detail:detail,waktu:waktu});if(logs.length>200)logs=logs.slice(0,200);localStorage.setItem('pharma_logs',JSON.stringify(logs));}
+function tampilLog(){let f=document.getElementById('filterLog').value;let box=document.getElementById('logList');box.innerHTML='';let filtered=logs.filter(l=>!f||l.user===f);document.getElementById('logKosong').style.display=filtered.length?'none':'block';filtered.slice(0,50).forEach(l=>{let d=document.createElement('div');d.className='logItem';d.innerHTML=`<b>${l.user}</b> • ${l.waktu}<br>${l.aksi} - ${l.detail}`;box.appendChild(d);});}
+function hapusLog(){if(currentUser!=='admin'){alert('Hanya admin yang bisa hapus riwayat!');return;}if(confirm('Hapus semua riwayat?')){logs=[];localStorage.setItem('pharma_logs',JSON.stringify(logs));tampilLog();}}
 let data=JSON.parse(localStorage.getItem('pharmastock_v1')||'[]');
+let trans=JSON.parse(localStorage.getItem('pharma_trans')||'[]');
 function save(){localStorage.setItem('pharmastock_v1',JSON.stringify(data));}
-function simpan(){
-let nama=document.getElementById('nama').value.trim();
-let stok=parseInt(document.getElementById('stok').value||'0');
-if(!nama||!stok){alert('Isi Nama Obat dan Stok dulu!');return;}
-let item={id:Date.now(),nama:nama,kategori:document.getElementById('kategori').value||'-',stok:stok,satuan:document.getElementById('satuan').value||'Tablet',harga:document.getElementById('harga').value||0,ed:document.getElementById('ed').value||'',rak:document.getElementById('rak').value||'-',min:parseInt(document.getElementById('minStok').value||'10')};
-data.unshift(item);save();tampil();
-logAktifitas(currentUser,'TAMBAH OBAT','Menambah '+nama+' sebanyak '+stok+' '+item.satuan);tampilLog();
-['nama','kategori','stok','harga','ed','rak'].forEach(id=>document.getElementById(id).value='');
-alert('Berhasil disimpan! Sudah tercatat di riwayat.');
-}
-function hapus(id){
-let o=data.find(x=>x.id===id);
-if(confirm('Hapus obat ini?')){data=data.filter(x=>x.id!==id);save();tampil();logAktifitas(currentUser,'HAPUS OBAT','Menghapus '+ (o?o.nama:'obat'));tampilLog();}
-}
-function statusObat(o){
-let today=new Date();let ed=o.ed?new Date(o.ed):null;
-if(ed && ed < today) return '<span class="badge danger">KADALUARSA</span>';
-if(ed && (ed - today)/(1000*60*60*24) < 90) return '<span class="badge warn">DEKAT ED</span>';
-if(o.stok <= o.min) return '<span class="badge warn">MENIPIS</span>';
-return '<span class="badge ok">AMAN</span>';
-}
-function tampil(){
-let q=document.getElementById('cari').value.toLowerCase();
-let f=document.getElementById('filter').value;
-let list=document.getElementById('list');list.innerHTML='';
-let filtered=data.filter(o=>{
-let match=(o.nama+' '+o.kategori).toLowerCase().includes(q);
-if(!match) return false;
-if(f==='menipis') return o.stok<=o.min;
-if(f==='expired') return o.ed && (new Date(o.ed)-new Date())/(1000*60*60*24)<90;
-if(f==='aman') return o.stok>o.min;
-return true;
-});
-document.getElementById('kosong').style.display=filtered.length?'none':'block';
-filtered.forEach(o=>{
-let tr=document.createElement('tr');
-let aksi = currentUser==='kasir' ? '-' : `<button class="del" onclick="hapus(${o.id})">Hapus</button>`;
-tr.innerHTML=`<td><b>${o.nama}</b><br><small style="color:#64748b">${o.kategori}</small></td><td><b>${o.stok}</b> ${o.satuan}</td><td>Rp ${Number(o.harga).toLocaleString('id-ID')}</td><td>${o.ed||'-'}</td><td>${o.rak}</td><td>${statusObat(o)}</td><td>${aksi}</td>`;
-list.appendChild(tr);
-});
-document.getElementById('totalObat').innerText=data.length;
-document.getElementById('totalStok').innerText=data.reduce((a,b)=>a+b.stok,0);
-document.getElementById('hampirHabis').innerText=data.filter(o=>o.stok<=o.min).length;
-document.getElementById('expired').innerText=data.filter(o=>o.ed && (new Date(o.ed)-new Date())/(1000*60*60*24)<90).length;
-}
-function exportCSV(){
-logAktifitas(currentUser,'EXPORT','Export data ke Excel/CSV');tampilLog();
-let csv='Nama,Kategori,Stok,Satuan,Harga,ED,Rak\n'+data.map(o=>`${o.nama},${o.kategori},${o.stok},${o.satuan},${o.harga},${o.ed},${o.rak}`).join('\n');
-let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='pharmastock.csv';a.click();
-}
+function saveTrans(){localStorage.setItem('pharma_trans',JSON.stringify(trans));}
+function pindahTab(n){['stok','transaksi','laporan','opname','riwayat'].forEach(t=>{document.getElementById('page-'+t).classList.toggle('hidden',t!==n);document.getElementById('tab'+(['stok','transaksi','laporan','opname','riwayat'].indexOf(t)+1)).classList.toggle('active',t===n);});if(n==='laporan')tampilLaporan();if(n==='opname')tampilOpname();if(n==='transaksi')tampilTransaksi();}
+function simpan(){let nama=document.getElementById('nama').value.trim();let stok=parseInt(document.getElementById('stok').value||'0');if(!nama||!stok){alert('Isi Nama Obat dan Stok dulu!');return;}let item={id:Date.now(),nama:nama,kategori:document.getElementById('kategori').value||'-',stok:stok,satuan:document.getElementById('satuan').value||'Tablet',harga:document.getElementById('harga').value||0,ed:document.getElementById('ed').value||'',rak:document.getElementById('rak').value||'-',min:parseInt(document.getElementById('minStok').value||'10')};data.unshift(item);save();tampil();logAktifitas(currentUser,'TAMBAH OBAT','Menambah '+nama+' sebanyak '+stok+' '+item.satuan);tampilLog();['nama','kategori','stok','harga','ed','rak'].forEach(id=>document.getElementById(id).value='');alert('Berhasil disimpan!');}
+function hapus(id){let o=data.find(x=>x.id===id);if(confirm('Hapus obat ini?')){data=data.filter(x=>x.id!==id);save();tampil();logAktifitas(currentUser,'HAPUS OBAT','Menghapus '+(o?o.nama:'obat'));tampilLog();}}
+function statusObat(o){let today=new Date();let ed=o.ed?new Date(o.ed):null;if(ed&&ed<today)return'<span class="badge danger">KADALUARSA</span>';if(ed&&(ed-today)/(1000*60*60*24)<90)return'<span class="badge warn">DEKAT ED</span>';if(o.stok<=o.min)return'<span class="badge warn">MENIPIS</span>';return'<span class="badge ok">AMAN</span>';}
+function tampil(){let q=document.getElementById('cari').value.toLowerCase();let f=document.getElementById('filter').value;let list=document.getElementById('list');list.innerHTML='';let filtered=data.filter(o=>{let match=(o.nama+' '+o.kategori).toLowerCase().includes(q);if(!match)return false;if(f==='menipis')return o.stok<=o.min;if(f==='expired')return o.ed&&(new Date(o.ed)-new Date())/(1000*60*60*24)<90;if(f==='aman')return o.stok>o.min;return true;});document.getElementById('kosong').style.display=filtered.length?'none':'block';filtered.forEach(o=>{let tr=document.createElement('tr');let aksi=currentUser==='kasir'?'-':`<button class="del" onclick="hapus(${o.id})">Hapus</button>`;tr.innerHTML=`<td><b>${o.nama}</b><br><small style="color:#64748b">${o.kategori}</small></td><td><b>${o.stok}</b> ${o.satuan}</td><td>Rp ${Number(o.harga).toLocaleString('id-ID')}</td><td>${o.ed||'-'}</td><td>${o.rak}</td><td>${statusObat(o)}</td><td>${aksi}</td>`;list.appendChild(tr);});document.getElementById('totalObat').innerText=data.length;document.getElementById('totalStok').innerText=data.reduce((a,b)=>a+b.stok,0);document.getElementById('hampirHabis').innerText=data.filter(o=>o.stok<=o.min).length;document.getElementById('expired').innerText=data.filter(o=>o.ed&&(new Date(o.ed)-new Date())/(1000*60*60*24)<90).length;let sel=document.getElementById('trObat');sel.innerHTML=data.map(o=>`<option value="${o.id}">${o.nama} - Stok: ${o.stok} ${o.satuan}</option>`).join('')||'<option value="">Belum ada obat</option>';}
+function simpanTransaksi(){if(currentUser==='kasir'){alert('Kasir hanya bisa lihat!');return;}let id=parseInt(document.getElementById('trObat').value);let o=data.find(x=>x.id===id);if(!o){alert('Belum ada obat! Tambah obat dulu di tab Stok.');return;}let jenis=document.getElementById('trJenis').value;let jml=parseInt(document.getElementById('trJumlah').value||'0');let ket=document.getElementById('trKet').value||'-';if(!jml){alert('Isi jumlah dulu!');return;}if(jenis==='KELUAR'&&jml>o.stok){alert('Stok nggak cukup! Stok sekarang: '+o.stok);return;}if(jenis==='MASUK')o.stok+=jml;else o.stok-=jml;let now=new Date();let tgl=now.toISOString().slice(0,10);let waktu=now.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})+' '+now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});trans.unshift({id:Date.now(),tgl:tgl,waktu:waktu,nama:o.nama,jenis:jenis,jumlah:jml,ket:ket,oleh:currentUser});save();saveTrans();tampil();tampilTransaksi();tampilLaporan();tampilOpname();logAktifitas(currentUser,jenis==='MASUK'?'BARANG MASUK':'BARANG KELUAR',jenis+' '+o.nama+' '+jml+' - '+ket);tampilLog();document.getElementById('trJumlah').value='';document.getElementById('trKet').value='';alert('Berhasil! Stok '+o.nama+' sekarang: '+o.stok);}
+function tampilTransaksi(){let box=document.getElementById('transList');box.innerHTML=trans.slice(0,20).map(t=>`<div class="logItem"><b class="${t.jenis==='MASUK'?'in':'out'}">${t.jenis==='MASUK'?'📥 MASUK':'📤 KELUAR'}</b> • ${t.waktu} • oleh <b>${t.oleh}</b><br>${t.nama} - <b>${t.jumlah}</b> - ${t.ket}</div>`).join('')||'<p style="text-align:center;color:#94a3b8">Belum ada transaksi.</p>';}
+function getLaporanFiltered(){let dari=document.getElementById('lapDari').value;let sampai=document.getElementById('lapSampai').value;return trans.filter(t=>{if(dari&&t.tgl<dari)return false;if(sampai&&t.tgl>sampai)return false;return true;});}
+function tampilLaporan(){let f=getLaporanFiltered();let masuk=f.filter(t=>t.jenis==='MASUK').reduce((a,b)=>a+b.jumlah,0);let keluar=f.filter(t=>t.jenis==='KELUAR').reduce((a,b)=>a+b.jumlah,0);let totalNilai=data.reduce((a,b)=>a+(b.stok*Number(b.harga||0)),0);document.getElementById('lapRingkas').innerHTML=`📅 Periode: <b>${document.getElementById('lapDari').value||'Semua'} s/d ${document.getElementById('lapSampai').value||'Semua'}</b><br>📥 Total Barang Masuk: <b style="color:#16a34a">${masuk}</b><br>📤 Total Barang Keluar: <b style="color:#dc2626">${keluar}</b><br>💊 Total Jenis Obat: <b>${data.length}</b> | 📦 Total Stok: <b>${data.reduce((a,b)=>a+b.stok,0)}</b><br>💰 Total Nilai Stok: <b>Rp ${totalNilai.toLocaleString('id-ID')}</b>`;document.getElementById('lapList').innerHTML=f.map(t=>`<tr><td>${t.waktu}</td><td>${t.nama}</td><td class="${t.jenis==='MASUK'?'in':'out'}">${t.jenis}</td><td>${t.jumlah}</td><td>${t.ket}</td><td>${t.oleh}</td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center">Belum ada transaksi di periode ini.</td></tr>';document.getElementById('lapStok').innerHTML=data.map(o=>`<tr><td><b>${o.nama}</b></td><td>${o.stok} ${o.satuan}</td><td>Rp ${Number(o.harga).toLocaleString('id-ID')}</td><td>Rp ${(o.stok*Number(o.harga||0)).toLocaleString('id-ID')}</td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center">Belum ada obat.</td></tr>';}
+function exportLaporan(){tampilLaporan();let f=getLaporanFiltered();let csv='LAPORAN PHARMASTOCK - RS PERMATA BUNDA CIAMIS\n\nTRANSAKSI\nTanggal,Obat,Jenis,Jumlah,Keterangan,Oleh\n'+f.map(t=>`${t.waktu},${t.nama},${t.jenis},${t.jumlah},${t.ket},${t.oleh}`).join('\n')+'\n\nSTOK SAAT INI\nNama,Stok,Satuan,Harga,Total Nilai\n'+data.map(o=>`${o.nama},${o.stok},${o.satuan},${o.harga},${o.stok*Number(o.harga||0)}`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='laporan-pharmastock.csv';a.click();logAktifitas(currentUser,'EXPORT LAPORAN','Download laporan');tampilLog();}
+function kirimWA(){tampilLaporan();let f=getLaporanFiltered();let masuk=f.filter(t=>t.jenis==='MASUK').reduce((a,b)=>a+b.jumlah,0);let keluar=f.filter(t=>t.jenis==='KELUAR').reduce((a,b)=>a+b.jumlah,0);let totalNilai=data.reduce((a,b)=>a+(b.stok*Number(b.harga||0)),0);let teks=`*LAPORAN PHARMASTOCK*%0A*RS PERMATA BUNDA CIAMIS*%0A%0A📅 Periode: ${document.getElementById('lapDari').value||'Semua'} s/d ${document.getElementById('lapSampai').value||'Semua'}%0A📥 Total Masuk: ${masuk}%0A📤 Total Keluar: ${keluar}%0A💊 Jenis Obat: ${data.length}%0A📦 Total Stok: ${data.reduce((a,b)=>a+b.stok,0)}%0A💰 Nilai Stok: Rp ${totalNilai.toLocaleString('id-ID')}%0A%0A*Detail Transaksi:*%0A`+f.slice(0,20).map(t=>`- ${t.waktu} | ${t.nama} | ${t.jenis} ${t.jumlah} | ${t.ket}`).join('%0A');window.open('https://wa.me/?text='+teks,'_blank');logAktifitas(currentUser,'KIRIM WA','Kirim laporan ke WhatsApp');tampilLog();}
+function tampilOpname(){document.getElementById('opnameList').innerHTML=data.map(o=>`<tr><td><b>${o.nama}</b><br><small>${o.kategori}</small></td><td><b>${o.stok}</b> ${o.satuan}</td><td><input id="fisik-${o.id}" type="number" placeholder="Isi hasil hitung" style="min-width:90px" oninput="hitungSelisih(${o.id})"></td><td id="selisih-${o.id}">-</td><td><button class="btnGreen" style="padding:8px 10px;font-size:12px" onclick="simpanOpname(${o.id})">Samakan Stok</button></td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center">Belum ada obat.</td></tr>';}
+function hitungSelisih(id){let o=data.find(x=>x.id===id);let v=document.getElementById('fisik-'+id).value;if(v===''){document.getElementById('selisih-'+id).innerText='-';return;}let s=parseInt(v)-o.stok;document.getElementById('selisih-'+id).innerHTML=s===0?'<span class="ok badge">PAS ✅</span>':(s>0?`<span class="in">+${s} Lebih</span>`:`<span class="out">${s} Kurang</span>`);}
+function simpanOpname(id){if(currentUser==='kasir'){alert('Kasir hanya bisa lihat!');return;}let o=data.find(x=>x.id===id);let v=document.getElementById('fisik-'+id).value;if(v===''){alert('Isi dulu Stok Fisik-nya!');return;}let fisik=parseInt(v);let selisih=fisik-o.stok;if(!confirm(`Samakan stok ${o.nama} dari ${o.stok} jadi ${fisik}? (Selisih: ${selisih})`))return;o.stok=fisik;save();tampil();tampilOpname();tampilLaporan();logAktifitas(currentUser,'OPNAME','Opname '+o.nama+' disamakan jadi '+fisik+' (selisih '+selisih+')');tampilLog();alert('Opname berhasil! Stok '+o.nama+' sekarang: '+fisik);}
+function exportCSV(){exportLaporan();}
 </script>
 </body>
 </html>
